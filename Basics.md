@@ -16,23 +16,23 @@ Once you have the library installed you can start playing with it!
 `validum` exposes a default object with one single method: `of`. Once you call this method with an input, it'll guess what validator matches the type of the input and expose different methods that you can chain to validate that input. So in the case of a string you can:
 
 ```ts
-import validation from 'validum';
+import validation from 'validum'
 
-validation.of('test').alphanumeric();
+validation.of('test').alphanumeric()
 ```
 
 But if instead of a string you provided a number you'd get different methods:
 
 ```ts
-import validation from 'validum';
+import validation from 'validum'
 
-validation.of(1).greaterThan(10);
+validation.of(1).greaterThan(10)
 ```
 
 And even if you provide a complex object, you'll get a method called `property` that allows you to specify which property of the object you want to validate. This property will be used automatically on the chain from now on, so you can append as many as you want:
 
 ```ts
-import validation from 'validum';
+import validation from 'validum'
 
 const user = {
     name: 'Test McTestFace',
@@ -44,7 +44,7 @@ validation
     .of(user)
     .property('name')
         .alphanumeric()
-        .maxLength(10);
+        .maxLength(10)
 ```
 
 # Chaining property validations
@@ -58,7 +58,7 @@ validation
         .alphanumeric()
         .maxLength(10)
     .andProperty('age')
-        .greaterThanOrEqual(18);
+        .greaterThanOrEqual(18)
 ```
 
 This validation will check that the property `name` is alphanumeric and has a length of at most 10 characters, but it'll also check that the `age` of the user is greater than 18.
@@ -75,7 +75,7 @@ const result = validation
         .maxLength(10)
     .andProperty('age')
         .greaterThanOrEqual(18)
-    .result();
+    .result()
 ```
 
 Every result contains a method to get back the input, conveniently named `input`, the validation errors, again `errors`, to check if there were errors during the validation with `hasErrors` or a method called `fold` that receives two callbacks, one for when there are errors, passing them, and another for when the validation was successful, passing the input; and calls the right one.
