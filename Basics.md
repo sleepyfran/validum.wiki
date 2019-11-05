@@ -148,3 +148,36 @@ validation
 ```
 
 The validations `alphanumeric` and `maxLength` will only be applied if the user is not 18.
+
+# Validation operators
+
+`validum` also offers the possibility to chain validations of different inputs using the `and` operator:
+
+```ts
+validation
+    .of('test')
+        .alphanumeric()
+    .and(10)
+        .lessThanOrEqual(5)
+```
+
+This will validate "test" to be alphanumeric and 10 to be less than or equal than 5. In this simple example it doesn't make much sense, but you can use it to validate different objects that are part of one big validation. For example, imagine you have a form in which the user is asked to input their name, age, email and also a street, house number and postal code. You may want to keep these objects separate but validate them when the form is submitted. In this case you could do this:
+
+```ts
+const result = validation
+    .of(user)
+    .property('name')
+        .alphanumeric()
+        .lengthBetween(3, 10)
+    // ...rest of user validations
+    .and(address)
+    .property('street')
+        .lengthBetween(5, 10)
+    .andProperty('number')
+        .positive()
+    .andProperty('postalCode')
+        .notEmpty()
+    .result()
+```
+
+This result will contain both the errors produced during the validation of user and the ones produced in the address. However this can be incredibly long for big objects, so it's recommended to use result's `combineWith` and keep different validations for each object.
